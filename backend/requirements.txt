@@ -1,0 +1,28 @@
+fastapi==0.138.0
+uvicorn[standard]==0.39.0
+sqlalchemy==2.0.51
+pydantic==2.13.4
+pydantic-settings==2.*
+celery==5.6.3
+redis==6.*
+python-multipart==0.0.*
+python-dotenv==1.*
+httpx==0.28.*
+
+# AI providers (use whichever you have a key for; ai_analysis.py supports both)
+anthropic==0.*
+openai==1.*
+
+# Video ingestion / processing
+yt-dlp==2024.*
+opencv-python-headless==4.13.*
+mediapipe==0.10.14  # newer 0.10.3x builds dropped the `mp.solutions` legacy API we use for face detection
+
+# Transcription (word-level timestamps). faster-whisper is the recommended
+# production choice (CTranslate2-backed, much faster on CPU than openai-whisper).
+# Install separately if not using a hosted transcription API:
+#   pip install faster-whisper
+# faster-whisper==1.*
+
+# Postgres driver (swap in if using Postgres instead of the default SQLite dev DB)
+psycopg2-binary==2.*
